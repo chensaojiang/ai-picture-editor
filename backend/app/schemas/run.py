@@ -14,7 +14,7 @@ MAX_REFERENCES = 3
 class GenerateIn(BaseModel):
     prompt: Annotated[str, Field(min_length=1, max_length=MAX_PROMPT)]
     ratio: Ratio = Ratio.SQUARE
-    count: Annotated[int, Field(ge=1, le=6)] = 4
+    count: Annotated[int, Field(ge=1, le=6)] = 1
     negative_prompt: Annotated[str | None, Field(max_length=MAX_PROMPT)] = None
     seed: Annotated[int | None, Field(ge=0, le=2147483647)] = None
     reference_asset_ids: Annotated[list[uuid.UUID], Field(max_length=MAX_REFERENCES)] = []

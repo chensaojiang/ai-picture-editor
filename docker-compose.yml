@@ -32,7 +32,8 @@ services:
       retries: 10
 
   minio:
-    image: minio/minio:latest
+    # minio/minio 官方社区镜像已从 Docker Hub 下架，改用仍在维护的社区 fork
+    image: pgsty/minio:latest
     restart: unless-stopped
     command: server /data --console-address ":9001"
     ports:
